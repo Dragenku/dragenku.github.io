@@ -71,6 +71,70 @@
 	}
 }
 
+/* ADDED MYSELF */
+
+.section-divider {
+    border: 0;
+    border-top: 1px solid #707071;
+    margin: 1rem 0;
+    width: 100%;
+}
+
+@media screen and (min-width: 737px) {
+    #footer > .inner.split {
+        /* Adjust these values */
+        --left-column: 60%;
+        --right-column: 40%;
+        --column-spacing: 2rem;
+
+        position: relative;
+        display: block;
+    }
+
+    /* Left column */
+    #footer > .inner.split > div:first-child {
+        width: calc(var(--left-column) - var(--column-spacing));
+        box-sizing: border-box;
+    }
+
+    /* Right column */
+    #footer > .inner.split > .notes-column {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: calc(var(--right-column) - var(--column-spacing));
+        box-sizing: border-box;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+}
+
+.notes-column {
+    scrollbar-width: thin;
+    scrollbar-color: #36383c transparent;
+}
+
+/* Chrome, Safari and Edge */
+.notes-column::-webkit-scrollbar {
+    width: 8px;
+}
+
+.notes-column::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.notes-column::-webkit-scrollbar-thumb {
+    background: #36383c;
+    border-radius: 10px;
+}
+
+.notes-column::-webkit-scrollbar-thumb:hover {
+    background: #36383c;
+}
+
+/* END */
+
 html, body, div, span, applet, object,
 iframe, h1, h2, h3, h4, h5, h6, p, blockquote,
 pre, a, abbr, acronym, address, big, cite,
