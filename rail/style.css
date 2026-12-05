@@ -82,6 +82,11 @@ body {
     display: none !important;
 }
 
+/* Hide only the railway directory */
+.directory-ui-hidden {
+    display: none !important;
+}
+
 /* Station label and station geometry controls */
 .station-label-control,
 .station-geometry-control {
