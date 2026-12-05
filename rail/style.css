@@ -338,7 +338,7 @@ body {
     flex-direction: column;
     width: 300px;
     max-width: calc(100vw - 30px);
-    max-height: calc(100vh - 158px);
+    max-height: 70vh;
     box-sizing: border-box;
     overflow: hidden;
     border-radius: 6px;
@@ -598,7 +598,7 @@ body {
 
     .station-info-panel {
         width: min(310px, calc(100vw - 24px));
-        max-height: 58vh;
+        max-height: 80vh;
     }
 
     .station-label-button,
