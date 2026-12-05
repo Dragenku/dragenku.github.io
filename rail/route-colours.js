@@ -7,6 +7,7 @@ const FALLBACK_ROUTE_COLOR = "#ffffff";
 const FALLBACK_ROUTE_BORDER_COLOR = "#000000";
 
 // Custom railway route colour dictionary
+// When there is more than one colour, choose the one that is closer to a metropolitian area
 const ROUTE_COLOR_DICTIONARY = {
     "東京地下鉄": { //Tokyo metro
     "2号線日比谷線": { 
@@ -68,7 +69,65 @@ const ROUTE_COLOR_DICTIONARY = {
         "山口線": {color: "#F37052"},
         "西武有楽町線": {color: "#EF7A00"},
         "西武園線": {color: "#1EAD4C"},
-        "豊島線": {color: "#EF7A00"},
+        "豊島線": {color: "#EF7A00"}
+    }, //comp
+
+    "東武鉄道": {
+        "伊勢崎線": {color: "#0F6CC3"},
+        "東上本線": {color: "#004098"},
+        "野田線": {color: "#40B3E5"},
+        "日光線": {color: "#F68B1E"},
+        "宇都宮線": {color: "#F68B1E"},
+        "佐野線": {color: "#E72019"},
+        "鬼怒川線": {color: "#F68B1E"},
+        "小泉線": {color: "#E72019"},
+        "越生線": {color: "#004098"},
+        "桐生線": {color: "#E72019"},
+        "亀戸線": {color: "#0F6CC3"},
+        "大師線": {color: "#0F6CC3"}
+    }, //comp
+
+    "東海旅客鉄道": {
+        "飯田線": {color: "#75A2DB"},
+        "東海道線": {color: "#F68B1E"},
+        "紀勢線": {color: "#EE6D00"}, //company colour
+        "中央線": {color: "#327198"},
+        "身延線": {color: "#6F2D98"},
+        "高山線": {color: "#9E1813"},
+        "御殿場線": {color: "#40743C"},
+        "関西線": {color: "#05A88A"},
+        "東海道新幹線": {color: "#0072BA"}, //shinkansen
+        "名松線": {color: "#EE6D00"},
+        "参宮線": {color: "#EE6D00"},
+        "武豊線": {color: "#83502F"},
+        "太多線": {color: "#C8BA45"}
+    }, //comp
+
+    "名古屋市": {
+        "1号線東山線": {color: "#FAB123"},
+        "2号線名城線": {color: "#B074D6"},
+        "2号線名港線": {color: "#B074D6"},
+        "3号線鶴舞線": {color: "#009BBF"},
+        "4号線名城線": {color: "#B074D6"},
+        "6号線桜通線": {color: "#BD342C"},
+        "上飯田線": {color: "#EC78B4"}
+    }, //comp
+
+    "京都市": {
+        "烏丸線": {color: "#3CB371"},
+        "東西線": {color: "#FF6600"}
+    }, //comp
+
+    "大阪市高速電気軌道": {
+        "1号線(御堂筋線)": {color: "#E5171F"},
+        "2号線(谷町線)": {color: "#522886"},
+        "3号線(四つ橋線)": {color: "#0078BA"},
+        "4号線(中央線)": {color: "#019A66"},
+        "5号線(千日前線)": {color: "#E44D93"},
+        "6号線(堺筋線)": {color: "#814721"},
+        "7号線(長堀鶴見緑地線)": {color: "#BBD300"},
+        "8号線(今里筋線)": {color: "#EE781A"},
+        "南港ポートタウン線": {color: "#00A0DE"}
     }, //comp
     
     "東日本旅客鉄道":{
