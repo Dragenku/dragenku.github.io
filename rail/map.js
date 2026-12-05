@@ -69,8 +69,8 @@ function distanceMeters(a, b) {
 async function initialiseMap() {
     try {
         const [tracks, stations] = await Promise.all([
-            loadGeoJSON("data/N02-25_RailroadSection.json"),
-            loadGeoJSON("data/N02-25_Station.json")
+            loadGeoJSON("rail/data/N02-25_RailroadSection.json"),
+            loadGeoJSON("rail/data/N02-25_Station.json")
         ]);
         const trackFeatures = asFeatures(tracks), stationFeatures = asFeatures(stations);
         const routeConfig = window.ROUTE_COLOR_CONFIG || {};
@@ -801,25 +801,56 @@ async function initialiseMap() {
         });
         map.addControl(new NetworkStatisticsControl());
 
-        // Hide every information control/panel while leaving map layers and zoom controls visible.
+        // Three-state information UI toggle
+        let hideAllState = 0;
+
         const HideAllControl = L.Control.extend({
             options: { position: "topleft" },
+
             onAdd: () => {
                 const container = L.DomUtil.create("div", "hide-all-control");
                 const button = L.DomUtil.create("button", "hide-all-button", container);
+
                 button.type = "button";
-                button.textContent = "Hide all";
-                button.setAttribute("aria-pressed", "false");
+
+                function updateButton() {
+                    const labels = ["Hide directory", "Hide all", "Show all"];
+                    button.textContent = labels[hideAllState];
+                    button.setAttribute("aria-label", labels[hideAllState]);
+                    button.dataset.state = String(hideAllState);
+                }
+
+                updateButton();
+
                 button.addEventListener("click", event => {
                     L.DomEvent.stop(event);
-                    setInformationUiHidden(!informationUiHidden);
-                    button.textContent = informationUiHidden ? "Show all" : "Hide all";
-                    button.setAttribute("aria-pressed", String(informationUiHidden));
+
+                    if (hideAllState === 0) {
+                        // State 0 → 1: Hide directory only
+                        hideAllState = 1;
+                        directoryContainer?.classList.add("directory-ui-hidden");
+
+                    } else if (hideAllState === 1) {
+                        // State 1 → 2: Hide all information UI
+                        hideAllState = 2;
+                        directoryContainer?.classList.remove("directory-ui-hidden");
+                        setInformationUiHidden(true);
+
+                    } else {
+                        // State 2 → 0: Restore everything
+                        hideAllState = 0;
+                        setInformationUiHidden(false);
+                        directoryContainer?.classList.remove("directory-ui-hidden");
+                    }
+
+                    updateButton();
                 });
+
                 L.DomEvent.disableClickPropagation(container);
                 return container;
             }
         });
+
         map.addControl(new HideAllControl());
 
         let labelUpdateTimer;
