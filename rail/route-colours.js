@@ -133,7 +133,10 @@ const ROUTE_COLOR_DICTIONARY = {
     "嵯峨野観光鉄道": {"嵯峨野観光線": {color: "#B22222"}}, //comp
 
     "南海電気鉄道": {
-        "南海本線": {color: "#0077CE"}
+        "南海本線": {color: "#0077CE"},
+        "空港線": {color: "#594BAC"},
+        "高野線": {color: "#009A41"},
+        "泉北線": {color: "#99C221"}
     },
     
     "名古屋鉄道": {
@@ -156,7 +159,8 @@ const ROUTE_COLOR_DICTIONARY = {
 
     "西日本旅客鉄道": {
         "東海道線": {color: "#0072BA"},
-        "山陰線": {color: "#878DDC"}
+        "山陰線": {color: "#878DDC"},
+        "関西空港線": {color: "#0072BA"}
     }
 };
 
