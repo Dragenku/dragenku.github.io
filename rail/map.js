@@ -399,8 +399,8 @@ async function initialiseMap() {
 
         // Multi-line selection. An empty set means the complete network is shown normally.
         let selectedRouteKeys = new Set();
-        const DEFAULT_ROUTE_OPACITY = 0.9, SELECTED_ROUTE_OPACITY = 1, DIMMED_ROUTE_OPACITY = 0.25;
-        const STATION_GEOMETRY_OPACITY = 0.7, DIMMED_STATION_OPACITY = 0.12;
+        const DEFAULT_ROUTE_OPACITY = 0.9, SELECTED_ROUTE_OPACITY = 1, DIMMED_ROUTE_OPACITY = 0.2;
+        const STATION_GEOMETRY_OPACITY = 0.6, DIMMED_STATION_OPACITY = 0.1;
         let stationGeometryVisible = true;
         let stationLabelsEnabled = true;
 
@@ -428,7 +428,7 @@ async function initialiseMap() {
             const selected = selectedRouteKeys.has(key), dimmed = selectedRouteKeys.size > 0 && !selected;
             return {
                 color: isBorder ? style.borderColor : style.color,
-                weight: isBorder ? (selected ? 10 : 8) : (selected ? 7 : 6),
+                weight: isBorder ? (selected ? 11 : 9) : (selected ? 8 : 6),
                 opacity: dimmed ? DIMMED_ROUTE_OPACITY : selected ? SELECTED_ROUTE_OPACITY : DEFAULT_ROUTE_OPACITY,
                 lineCap: "round", lineJoin: "round",
                 ...(isBorder ? { interactive: false } : {})
@@ -438,7 +438,7 @@ async function initialiseMap() {
             const key = makeRouteKey(feature.properties?.N02_003, feature.properties?.N02_004);
             const dimmed = selectedRouteKeys.size > 0 && !selectedRouteKeys.has(key);
             const opacity = !stationGeometryVisible ? 0 : dimmed ? DIMMED_STATION_OPACITY : STATION_GEOMETRY_OPACITY;
-            return { color: "#000000", weight: 6, opacity, fillColor: "#000000", fillOpacity: opacity };
+            return { color: "#000000", weight: 7.5, opacity, fillColor: "#000000", fillOpacity: opacity };
         }
         const tracksBorderLayer = L.geoJSON(tracks, { style: feature => getRouteStyle(feature, true) }).addTo(map);
         const tracksLayer = L.geoJSON(tracks, {
@@ -605,7 +605,7 @@ async function initialiseMap() {
                 if (index === services.length - 1) row.classList.add("is-last");
                 const style = routeStyles.get(service.routeKey) || { color: fallbackColor, borderColor: fallbackBorderColor };
                 const swatch = document.createElement("span"); swatch.className = "station-popup-swatch";
-                swatch.style.backgroundColor = style.color; swatch.style.border = `1.5px solid ${style.borderColor}`;
+                swatch.style.backgroundColor = style.color; swatch.style.border = `2px solid ${style.borderColor}`;
                 const text = document.createElement("span"); text.className = "station-info-service-text";
                 text.textContent = service.operator ? `${service.lineName} — ${service.operator}` : service.lineName;
                 const checkbox = document.createElement("input"); checkbox.type = "checkbox"; checkbox.checked = selectedRouteKeys.has(service.routeKey);
@@ -805,7 +805,7 @@ async function initialiseMap() {
                             routeCheckbox.addEventListener("change", () => toggleRouteSelection(route.key, routeCheckbox.checked));
                             const swatch = document.createElement("span"); swatch.className = "directory-swatch";
                             const style = routeStyles.get(route.key) || { color: fallbackColor, borderColor: fallbackBorderColor };
-                            swatch.style.backgroundColor = style.color; swatch.style.border = `1.5px solid ${style.borderColor}`;
+                            swatch.style.backgroundColor = style.color; swatch.style.border = `2px solid ${style.borderColor}`;
                             const lineName = document.createElement("span"); lineName.className = "directory-line-name"; lineName.textContent = route.name;
                             const stationCount = document.createElement("span"); stationCount.className = "directory-count";
                             const displayedStationCount = route.stations.length;
