@@ -867,12 +867,13 @@ async function initialiseMap() {
                     ["Station groups", networkStats.stationGroups],
                     ["Potential interchange groups", networkStats.potentialInterchanges],
                     ["Stations ordered from geometry", `${networkStats.geometryMatched.toLocaleString()} (${(networkStats.geometryMatchRate * 100).toFixed(1)}%)`],
-                    ["Ordering fallbacks", networkStats.geometryFallback]
+                    ["Ordering fallbacks", networkStats.geometryFallback],
+                    ["Source", '<a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2025.html" target="_blank" style="color: #222; text-decoration: none;">2025 data by MLIT</a>']
                 ];
                 metrics.forEach(([label, value]) => {
                     const row = L.DomUtil.create("div", "network-statistics-row", panel);
-                    const name = L.DomUtil.create("span", "network-statistics-label", row); name.textContent = label;
-                    const number = L.DomUtil.create("strong", "network-statistics-value", row); number.textContent = String(value);
+                    const name = L.DomUtil.create("span", "network-statistics-label", row); name.textContent = label; 
+                    const number = L.DomUtil.create("strong", "network-statistics-value", row); number.innerHTML = String(value);
                 });
                 button.addEventListener("click", () => {
                     panel.hidden = !panel.hidden;
