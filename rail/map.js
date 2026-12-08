@@ -399,7 +399,7 @@ async function initialiseMap() {
 
         // Multi-line selection. An empty set means the complete network is shown normally.
         let selectedRouteKeys = new Set();
-        const DEFAULT_ROUTE_OPACITY = 0.9, SELECTED_ROUTE_OPACITY = 1, DIMMED_ROUTE_OPACITY = 0.2;
+        const DEFAULT_ROUTE_OPACITY = 0.9, SELECTED_ROUTE_OPACITY = 1, DIMMED_ROUTE_OPACITY = 0.15;
         const STATION_GEOMETRY_OPACITY = 0.6, DIMMED_STATION_OPACITY = 0.1;
         let stationGeometryVisible = true;
         let stationLabelsEnabled = true;
