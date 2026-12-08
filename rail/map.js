@@ -1,4 +1,5 @@
 // Japanese railway network explorer — Leaflet + GeoJSON
+// Vibecoded with ChatGPT
 
 const map = L.map("map", { preferCanvas: true }).setView([35.680833, 139.766944], 16);
 L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '&copy; OpenStreetMap contributors' }).addTo(map);
@@ -530,6 +531,46 @@ async function initialiseMap() {
         });
         map.addControl(new StationInfoControl());
 
+        // Other station groups within this radius are checked for services not available
+        // at the selected station. The 500 m threshold is deliberately configurable.
+        const ADJACENT_SERVICE_RADIUS_METERS = 500;
+
+        function getAdjacentServices(group) {
+            if (!group?.bounds?.isValid()) return [];
+
+            const center = group.bounds.getCenter();
+            const currentRouteKeys = new Set(group.services?.keys?.() || []);
+            const adjacent = [];
+
+            for (const candidate of stationGroups.values()) {
+                if (candidate === group || candidate.id === group.id || !candidate.bounds?.isValid()) continue;
+
+                const candidateCenter = candidate.bounds.getCenter();
+                const distance = distanceMeters(
+                    [center.lng, center.lat],
+                    [candidateCenter.lng, candidateCenter.lat]
+                );
+                if (distance > ADJACENT_SERVICE_RADIUS_METERS) continue;
+
+                for (const service of candidate.services.values()) {
+                    if (currentRouteKeys.has(service.routeKey)) continue;
+                    adjacent.push({
+                        stationName: candidate.name,
+                        distance: Math.round(distance),
+                        service
+                    });
+                }
+            }
+
+            adjacent.sort((a, b) =>
+                a.distance - b.distance ||
+                a.stationName.localeCompare(b.stationName, "ja") ||
+                a.service.operator.localeCompare(b.service.operator, "ja") ||
+                a.service.lineName.localeCompare(b.service.lineName, "ja")
+            );
+            return adjacent;
+        }
+
         function showStationInfo(group) {
             if (!group || !stationInfoContainer || informationUiHidden) return;
             activeStationInfoGroup = group;
@@ -559,8 +600,9 @@ async function initialiseMap() {
                 const empty = document.createElement("div"); empty.className = "station-info-empty"; empty.textContent = "No railway service information available.";
                 stationInfoBody.appendChild(empty);
             }
-            services.forEach(service => {
+            services.forEach((service, index) => {
                 const row = document.createElement("label"); row.className = "station-info-service";
+                if (index === services.length - 1) row.classList.add("is-last");
                 const style = routeStyles.get(service.routeKey) || { color: fallbackColor, borderColor: fallbackBorderColor };
                 const swatch = document.createElement("span"); swatch.className = "station-popup-swatch";
                 swatch.style.backgroundColor = style.color; swatch.style.border = `1.5px solid ${style.borderColor}`;
@@ -571,13 +613,54 @@ async function initialiseMap() {
                 checkbox.addEventListener("change", () => toggleRouteSelection(service.routeKey, checkbox.checked));
                 row.append(swatch, text, checkbox); stationInfoBody.appendChild(row);
             });
+
+            const adjacentHeading = document.createElement("div");
+            adjacentHeading.className = "station-info-section-title";
+            adjacentHeading.textContent = "Adjacent services";
+            stationInfoBody.appendChild(adjacentHeading);
+
+            const adjacentServices = getAdjacentServices(group);
+            if (!adjacentServices.length) {
+                const empty = document.createElement("div");
+                empty.className = "station-info-empty";
+                empty.textContent = `No additional railway services within ${ADJACENT_SERVICE_RADIUS_METERS} meters.`;
+                stationInfoBody.appendChild(empty);
+            } else {
+                adjacentServices.forEach((item, index) => {
+                    const row = document.createElement("div");
+                    row.className = "station-info-adjacent-service";
+                    if (index === adjacentServices.length - 1) row.classList.add("is-last");
+                    const operatorPart = item.service.operator ? ` — ${item.service.operator}` : "";
+                    row.textContent = `${item.stationName} ${item.distance}m｜${item.service.lineName}${operatorPart}`;
+                    stationInfoBody.appendChild(row);
+                });
+            }
+
+            const actions = document.createElement("div");
+            actions.className = "station-info-actions";
+
             if (group.bounds?.isValid()) {
-                const zoomButton = document.createElement("button"); zoomButton.type = "button"; zoomButton.className = "station-info-zoom";
+                const zoomButton = document.createElement("button");
+                zoomButton.type = "button";
+                zoomButton.className = "station-info-action-button station-info-zoom";
                 zoomButton.textContent = "Zoom to station";
                 zoomButton.addEventListener("click", () => map.fitBounds(group.bounds, { padding: [50, 50], maxZoom: 16 }));
-                stationInfoBody.appendChild(zoomButton);
+                actions.appendChild(zoomButton);
             }
-            stationInfoContainer.style.display = "block";
+
+            const googleButton = document.createElement("button");
+            googleButton.type = "button";
+            googleButton.className = "station-info-action-button station-info-google";
+            googleButton.textContent = "View on Google";
+            const googleStationName = group.name.endsWith("駅") ? group.name : `${group.name}駅`;
+            const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(googleStationName)}`;
+            googleButton.addEventListener("click", () => {
+                window.open(googleMapsUrl, "_blank", "noopener,noreferrer");
+            });
+            actions.appendChild(googleButton);
+            stationInfoBody.appendChild(actions);
+
+            stationInfoContainer.style.display = "flex";
         }
 
         // Station geometry and feature click handling.
