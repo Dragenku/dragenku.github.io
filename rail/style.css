@@ -381,8 +381,11 @@ body {
 }
 
 .station-info-body {
+    flex: 1 1 auto;
+    min-height: 0;
     padding: 10px 12px;
     overflow-y: auto;
+    overscroll-behavior: contain;
 }
 
 .station-info-meta {
@@ -435,21 +438,43 @@ body {
     cursor: pointer;
 }
 
-.station-info-zoom {
-    width: 100%;
+.station-info-actions {
+    display: flex;
+    gap: 8px;
     margin-top: 8px;
-    padding: 5px;
+}
+
+.station-info-action-button {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 6px 5px;
     border: 1px solid #ccc;
     border-radius: 4px;
     background: #eee;
-    color: #333;
+    color: #222;
     font-family: var(--map-font-family);
     font-size: 12px;
     cursor: pointer;
 }
 
-.station-info-zoom:hover {
+.station-info-action-button:hover {
     background: #ddd;
+}
+
+.station-info-adjacent-service {
+    padding: 6px 2px;
+    border-bottom: 1px solid #eee;
+    color: #222;
+    font-size: 12px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+/* Keep separators between service rows, but not after the final row in a section. */
+.station-info-service.is-last,
+.station-info-adjacent-service.is-last {
+    border-bottom: 0;
+    padding-bottom: 0;
 }
 
 .station-info-empty {
@@ -592,13 +617,13 @@ body {
 @media (max-width: 600px) {
     .railway-directory {
         width: min(290px, calc(100vw - 24px));
-        height: calc(100vh - 100px);
-        max-height: calc(100vh - 100px);
+        height: calc(100vh - 95px);
+        max-height: calc(100vh - 95px);
     }
 
     .station-info-panel {
         width: min(310px, calc(100vw - 24px));
-        max-height: 80vh;
+        max-height: calc(100vh - 159px);
     }
 
     .station-label-button,
