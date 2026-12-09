@@ -132,11 +132,27 @@ const ROUTE_COLOR_DICTIONARY = {
 
     "嵯峨野観光鉄道": {"嵯峨野観光線": {color: "#B22222", borderColor:"#B22222"}}, //comp
 
-    "南海電気鉄道": {
-        "南海本線": {color: "#0077CE",borderColor:"#DF4E00"},
-        "空港線": {color: "#594BAC",borderColor:"#DF4E00"},
-        "高野線": {color: "#009A41",borderColor:"#DF4E00"},
-        "泉北線": {color: "#99C221",borderColor:"#DF4E00"}
+    "京阪電気鉄道": {
+        "京阪本線": {color: "#1D2088", borderColor:"#FE330F"},
+        "鴨東線": {color: "#1D2088", borderColor:"#FE330F"},
+        "中之島線": {color: "#1D2088", borderColor:"#FE330F"},
+        "交野線": {color: "#1D2088", borderColor:"#FE330F"},
+        "宇治線": {color: "#1D2088", borderColor:"#FE330F"},
+        "京津線": {color: "#AACE24", borderColor:"#FE330F"},
+        "石山坂本線": {color: "#70C8E0", borderColor:"#FE330F"},
+        "鋼索線": {color: "#1D2088", borderColor:"#FE330F"} //comp
+    },
+
+    "京福電気鉄道": {
+        "嵐山本線": {color: "#A0290E", borderColor:"#5654A2"},
+        "北野線": {color: "#416681", borderColor:"#5654A2"},
+        "鋼索線": {color: "#5654A2", borderColor:"#5654A2"} //comp
+    },
+
+    "近江鉄道": {
+        "本線": {color: "#f01008"},
+        "八日市線": {color: "#4bc560"},
+        "多賀線": {color: "#f01008"} //comp, company no colour
     },
     
     "名古屋鉄道": {
@@ -146,7 +162,53 @@ const ROUTE_COLOR_DICTIONARY = {
         "三河線": {color: "#9FAF2C", borderColor:"#004EA2"},
         "豊田線": {color: "#9FAF2C", borderColor:"#004EA2"},
         "西尾線": {color: "#654E9E", borderColor:"#004EA2"},
-        "蒲郡線": {color: "#654E9E", borderColor:"#004EA2"}
+        "蒲郡線": {color: "#654E9E", borderColor:"#004EA2"},
+        "尾西線": {color: "#EA5504", borderColor:"#004EA2"},
+        "河和線": {color: "#00AEEF", borderColor:"#004EA2"},
+        "瀬戸線": {color: "#802990", borderColor:"#004EA2"},
+        "各務原線": {color: "#018B44", borderColor:"#004EA2"},
+        "犬山線": {color: "#018B44", borderColor:"#004EA2"},
+        "広見線": {color: "#018B44", borderColor:"#004EA2"},
+        "小牧線": {color: "#DA5290", borderColor:"#004EA2"},
+        "竹鼻線": {color: "#D8A50F", borderColor:"#004EA2"},
+        "羽島線": {color: "#D8A50F", borderColor:"#004EA2"},
+        "津島線": {color: "#EA5504", borderColor:"#004EA2"},
+        "知多新線": {color: "#00AEEF", borderColor:"#004EA2"},
+        "豊川線": {color: "#D12027", borderColor:"#004EA2"},
+        "築港線": {color: "#6C6D70", borderColor:"#004EA2"} //comp
+    },
+
+    "近畿日本鉄道": {
+        "大阪線": {color:"#4694D1", borderColor:"#0068B7"},
+        "信貴線": {color:"#4694D1", borderColor:"#0068B7"},
+        "難波線": {color: "#D21644", borderColor:"#0068B7"},
+        "奈良線": {color: "#D21644", borderColor:"#0068B7"},
+        "生駒線": {color: "#D21644", borderColor:"#0068B7"},
+        "けいはんな線": {color: "#32CD32", borderColor:"#0068B7"},
+        "京都線": {color: "#FAB202", borderColor:"#0068B7"},
+        "橿原線": {color: "#FAB202", borderColor:"#0068B7"},
+        "天理線": {color: "#FAB202", borderColor:"#0068B7"},
+        "田原本線": {color: "#FAB202", borderColor:"#0068B7"},
+        "名古屋線": {color: "#153F97", borderColor:"#0068B7"},
+        "湯の山線": {color: "#153F97", borderColor:"#0068B7"},
+        "鈴鹿線": {color: "#153F97", borderColor:"#0068B7"},
+        "山田線": {color: "#00B3C1", borderColor:"#0068B7"},
+        "鳥羽線": {color: "#00B3C1", borderColor:"#0068B7"},
+        "志摩線": {color: "#00B3C1", borderColor:"#0068B7"},
+        "南大阪線": {color: "#028E46", borderColor:"#0068B7"},
+        "道明寺線": {color: "#028E46", borderColor:"#0068B7"},
+        "長野線": {color: "#028E46", borderColor:"#0068B7"},
+        "御所線": {color: "#028E46", borderColor:"#0068B7"},
+        "吉野線": {color: "#028E46", borderColor:"#0068B7"},
+        "生駒鋼索線": {color: "#DD9966", borderColor:"#0068B7"},
+        "西信貴鋼索線": {color: "#DD9966", borderColor:"#0068B7"} //comp
+    },
+
+    "南海電気鉄道": {
+        "南海本線": {color: "#0077CE",borderColor:"#DF4E00"},
+        "空港線": {color: "#594BAC",borderColor:"#DF4E00"},
+        "高野線": {color: "#009A41",borderColor:"#DF4E00"},
+        "泉北線": {color: "#99C221",borderColor:"#DF4E00"}
     },
 
     "東日本旅客鉄道":{
@@ -154,13 +216,23 @@ const ROUTE_COLOR_DICTIONARY = {
         "京葉線": {color: "#DC143C", borderColor:"#008803"},
         "総武線": {color: "#FFD400", borderColor:"#008803"},
         "中央線": {color: "#F15A22", borderColor:"#008803"},
-        "東海道線": {color: "#F68B1E", borderColor:"#008803"}
+        "東海道線": {color: "#F68B1E", borderColor:"#008803"},
+        "東北線": {color: "#F18E41", borderColor:"#008803"},
+        "東北新幹線": {color: "#338833", borderColor:"#008803"},
+        "常磐線": {color: "#36AE6E", borderColor:"#008803"},
+        "赤羽線": {color: "#14A676", borderColor:"#008803"}
     },
 
     "西日本旅客鉄道": {
         "東海道線": {color: "#0072BA", borderColor:"#0068B7"},
         "山陰線": {color: "#878DDC", borderColor:"#0068B7"},
-        "関西空港線": {color: "#0072BA", borderColor:"#0068B7"}
+        "関西空港線": {color: "#0072BA", borderColor:"#0068B7"},
+        "桜島線": {color: "#003C88", borderColor:"#0068B7"},
+        "大阪環状線": {color: "#E73042", borderColor:"#0068B7"},
+        "JR東西線": {color: "#FF1493", borderColor:"#0068B7"},
+        "おおさか東線": {color: "#3B7293", borderColor:"#0068B7"},
+        "山陽新幹線": {color: "#24197C", borderColor:"#0068B7"},
+        "関西線": {color: "#00A469", borderColor:"#0068B7"}
     }
 };
 
