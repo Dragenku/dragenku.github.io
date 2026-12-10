@@ -204,6 +204,51 @@ const ROUTE_COLOR_DICTIONARY = {
         "西信貴鋼索線": {color: "#DD9966", borderColor:"#0068B7"} //comp
     },
 
+    "東急電鉄": {
+        "東横線": {color: "#DA0442", borderColor:"#E73917"},
+        "目黒線": {color: "#009CD2", borderColor:"#E73917"},
+        "東急新横浜線": {color: "#890D84", borderColor:"#E73917"},
+        "田園都市線": {color: "#20A288", borderColor:"#E73917"},
+        "大井町線": {color: "#F18C43", borderColor:"#E73917"},
+        "池上線": {color: "#EE86A7", borderColor:"#E73917"},
+        "東急多摩川線": {color: "#AE0378", borderColor:"#E73917"},
+        "世田谷線": {color: "#FCC70D", borderColor:"#E73917"},
+        "こどもの国線": {color: "#0068B7", borderColor:"#E73917"} //comp
+    },
+
+    "京王電鉄": {
+        "京王線": {color: "#E3379F", borderColor:"#00377E"},
+        "相模原線": {color: "#E3379F", borderColor:"#00377E"},
+        "競馬場線": {color: "#E3379F", borderColor:"#00377E"},
+        "動物園線": {color: "#E3379F", borderColor:"#00377E"},
+        "高尾線": {color: "#E3379F", borderColor:"#00377E"},
+        "井の頭線": {color: "#1A407B", borderColor:"#00377E"} //comp
+    },
+
+    "阪急電鉄": {
+        "神戸線": {color: "#007AC2", borderColor:"#C90729"},
+        "神戸高速線": {color: "#007AC2", borderColor:"#C90729"},
+        "伊丹線": {color: "#007AC2", borderColor:"#C90729"},
+        "今津線": {color: "#007AC2", borderColor:"#C90729"},
+        "甲陽線": {color: "#007AC2", borderColor:"#C90729"},
+        "宝塚線": {color: "#F1662B", borderColor:"#C90729"},
+        "箕面線": {color: "#F1662B", borderColor:"#C90729"},
+        "京都線": {color: "#34B580", borderColor:"#C90729"},
+        "千里線": {color: "#34B580", borderColor:"#C90729"},
+        "嵐山線": {color: "#34B580", borderColor:"#C90729"} //comp
+    },
+
+    "京成電鉄": {
+        "本線": {color: "#15388B", borderColor:"#004EA2"},
+        "東成田線": {color: "#15388B", borderColor:"#004EA2"},
+        "押上線": {color: "#15388B", borderColor:"#004EA2"},
+        "金町線": {color: "#15388B", borderColor:"#004EA2"},
+        "千葉線": {color: "#15388B", borderColor:"#004EA2"},
+        "千原線": {color: "#15388B", borderColor:"#004EA2"},
+        "松戸線": {color: "#15388B", borderColor:"#004EA2"},
+        "成田空港線": {color: "#EC7B02", borderColor:"#004EA2"} //comp
+    },
+
     "南海電気鉄道": {
         "南海本線": {color: "#0077CE",borderColor:"#DF4E00"},
         "空港線": {color: "#594BAC",borderColor:"#DF4E00"},
