@@ -4,6 +4,34 @@
 const map = L.map("map", { preferCanvas: true }).setView([35.680833, 139.766944], 16);
 L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '&copy; OpenStreetMap contributors' }).addTo(map);
 
+// EDIT THESE VALUES to control how railway lines, station geometry and labels scale with zoom.
+// Values between zoom levels are interpolated automatically.
+const MAP_ZOOM_APPEARANCE = {
+    maxStationLabels: 500,
+    minStationLabelZoom: 0,
+    labelSizes: [
+        { zoom: 0, fontSize: 6, paddingX: 2, paddingY: 1 },
+        { zoom: 8, fontSize: 8, paddingX: 3, paddingY: 1 },
+        { zoom: 16, fontSize: 12, paddingX: 6, paddingY: 3 },
+        { zoom: 19, fontSize: 14, paddingX: 7, paddingY: 3 }
+    ],
+    trackWidths: [
+        { zoom: 0, normal: 1, normalBorder: 2, selected: 2, selectedBorder: 3 },
+        { zoom: 8, normal: 2.5, normalBorder: 3.8, selected: 4, selectedBorder: 5.5 },
+        { zoom: 16, normal: 6, normalBorder: 9, selected: 8, selectedBorder: 11 },
+        { zoom: 19, normal: 9, normalBorder: 13, selected: 12, selectedBorder: 16 }
+    ],
+    // Station GeoJSON geometry (outlines/fills and point markers).
+    // `weight` controls polygon/line outlines; `radius` controls point markers.
+    // Opacity values are configurable independently at each zoom level.
+    stationGeometry: [
+        { zoom: 0, weight: 1, radius: 1.5, opacity: 0.25, fillOpacity: 0.25, dimmedOpacity: 0.05, dimmedFillOpacity: 0.05 },
+        { zoom: 8, weight: 2, radius: 3, opacity: 0.4, fillOpacity: 0.4, dimmedOpacity: 0.07, dimmedFillOpacity: 0.07 },
+        { zoom: 16, weight: 7.5, radius: 5, opacity: 0.6, fillOpacity: 0.6, dimmedOpacity: 0.1, dimmedFillOpacity: 0.1 },
+        { zoom: 19, weight: 9, radius: 6, opacity: 0.72, fillOpacity: 0.72, dimmedOpacity: 0.12, dimmedFillOpacity: 0.12 }
+    ]
+};
+
 async function loadGeoJSON(url) {
     const response = await fetch(url);
     if (!response.ok) throw new Error(`Could not load ${url}: ${response.status}`);
@@ -116,6 +144,24 @@ async function initialiseMap() {
             const custom = getConfiguredRouteStyle(route);
             routeStyles.set(route.key, { color: custom.color || fallbackColor, borderColor: custom.borderColor || fallbackBorderColor });
         });
+
+        function getInterpolatedZoomValues(stops, zoom) {
+            if (!stops?.length) return {};
+            if (zoom <= stops[0].zoom) return { ...stops[0] };
+            if (zoom >= stops[stops.length - 1].zoom) return { ...stops[stops.length - 1] };
+
+            for (let i = 1; i < stops.length; i++) {
+                const lower = stops[i - 1], upper = stops[i];
+                if (zoom > upper.zoom) continue;
+                const fraction = (zoom - lower.zoom) / (upper.zoom - lower.zoom);
+                const values = { zoom };
+                Object.keys(lower).forEach(key => {
+                    if (key !== "zoom") values[key] = lower[key] + (upper[key] - lower[key]) * fraction;
+                });
+                return values;
+            }
+            return { ...stops[stops.length - 1] };
+        }
 
         // Track ordering: stitch connected track segments, then spatially index path segments.
         function buildOrderedRoutePaths(lineStrings, snapToleranceMeters = 50) {
@@ -400,7 +446,7 @@ async function initialiseMap() {
         // Multi-line selection. An empty set means the complete network is shown normally.
         let selectedRouteKeys = new Set();
         const DEFAULT_ROUTE_OPACITY = 0.9, SELECTED_ROUTE_OPACITY = 1, DIMMED_ROUTE_OPACITY = 0.15;
-        const STATION_GEOMETRY_OPACITY = 0.6, DIMMED_STATION_OPACITY = 0.1;
+        const DIMMED_STATION_LABEL_OPACITY = 0.1;
         let stationGeometryVisible = true;
         let stationLabelsEnabled = true;
 
@@ -426,9 +472,12 @@ async function initialiseMap() {
             const key = makeRouteKey(feature.properties?.N02_003, feature.properties?.N02_004);
             const style = routeStyles.get(key) || { color: fallbackColor, borderColor: fallbackBorderColor };
             const selected = selectedRouteKeys.has(key), dimmed = selectedRouteKeys.size > 0 && !selected;
+            const widths = getInterpolatedZoomValues(MAP_ZOOM_APPEARANCE.trackWidths, map.getZoom());
             return {
                 color: isBorder ? style.borderColor : style.color,
-                weight: isBorder ? (selected ? 11 : 9) : (selected ? 8 : 6),
+                weight: isBorder
+                    ? (selected ? widths.selectedBorder : widths.normalBorder)
+                    : (selected ? widths.selected : widths.normal),
                 opacity: dimmed ? DIMMED_ROUTE_OPACITY : selected ? SELECTED_ROUTE_OPACITY : DEFAULT_ROUTE_OPACITY,
                 lineCap: "round", lineJoin: "round",
                 ...(isBorder ? { interactive: false } : {})
@@ -437,8 +486,15 @@ async function initialiseMap() {
         function getStationGeometryStyle(feature) {
             const key = makeRouteKey(feature.properties?.N02_003, feature.properties?.N02_004);
             const dimmed = selectedRouteKeys.size > 0 && !selectedRouteKeys.has(key);
-            const opacity = !stationGeometryVisible ? 0 : dimmed ? DIMMED_STATION_OPACITY : STATION_GEOMETRY_OPACITY;
-            return { color: "#000000", weight: 7.5, opacity, fillColor: "#000000", fillOpacity: opacity };
+            const zoomStyle = getInterpolatedZoomValues(MAP_ZOOM_APPEARANCE.stationGeometry, map.getZoom());
+            return {
+                color: "#000000",
+                weight: zoomStyle.weight,
+                radius: zoomStyle.radius,
+                opacity: !stationGeometryVisible ? 0 : dimmed ? zoomStyle.dimmedOpacity : zoomStyle.opacity,
+                fillColor: "#000000",
+                fillOpacity: !stationGeometryVisible ? 0 : dimmed ? zoomStyle.dimmedFillOpacity : zoomStyle.fillOpacity
+            };
         }
         const tracksBorderLayer = L.geoJSON(tracks, { style: feature => getRouteStyle(feature, true) }).addTo(map);
         const tracksLayer = L.geoJSON(tracks, {
@@ -454,20 +510,66 @@ async function initialiseMap() {
         }).addTo(map);
 
         function setFeatureStyles(layerGroup, styleForFeature) {
-            layerGroup.eachLayer(layer => { if (typeof layer.setStyle === "function") layer.setStyle(styleForFeature(layer.feature || {})); });
+            layerGroup.eachLayer(layer => {
+                const style = styleForFeature(layer.feature || {});
+                if (typeof layer.setStyle === "function") {
+                    const { radius, ...pathStyle } = style;
+                    layer.setStyle(pathStyle);
+                    if (Number.isFinite(radius) && typeof layer.setRadius === "function") layer.setRadius(radius);
+                }
+            });
+        }
+
+        function sampleEvenly(items, count) {
+            if (count <= 0 || !items.length) return [];
+            if (count >= items.length) return items;
+            if (count === 1) return [items[Math.floor((items.length - 1) / 2)]];
+
+            const sampled = [];
+            for (let i = 0; i < count; i++) {
+                const index = Math.round(i * (items.length - 1) / (count - 1));
+                sampled.push(items[index]);
+            }
+            return sampled;
         }
 
         function updateStationLabels() {
             stationLabelsLayer.clearLayers();
-            if (!stationLabelsEnabled || map.getZoom() < MIN_LABEL_ZOOM) return;
-            const bounds = map.getBounds(), visible = stationLabelData.filter(item => bounds.contains(item.position));
-            const step = Math.max(1, Math.ceil(visible.length / MAX_LABELS));
-            for (let i = 0; i < visible.length; i += step) {
-                const item = visible[i];
-                const servesSelection = selectedRouteKeys.size === 0 || [...item.group.services.keys()].some(key => selectedRouteKeys.has(key));
-                L.tooltip({ permanent: true, direction: "center", className: "station-label", opacity: servesSelection ? 1 : DIMMED_STATION_OPACITY })
-                    .setLatLng(item.position).setContent(createTooltip(item.name)).addTo(stationLabelsLayer);
-            }
+
+            const zoom = map.getZoom();
+            const labelSize = getInterpolatedZoomValues(MAP_ZOOM_APPEARANCE.labelSizes, zoom);
+            const mapContainer = map.getContainer();
+            mapContainer.style.setProperty("--station-label-font-size", `${labelSize.fontSize}px`);
+            mapContainer.style.setProperty("--station-label-padding-x", `${labelSize.paddingX}px`);
+            mapContainer.style.setProperty("--station-label-padding-y", `${labelSize.paddingY}px`);
+
+            if (!stationLabelsEnabled || zoom < MAP_ZOOM_APPEARANCE.minStationLabelZoom) return;
+
+            const bounds = map.getBounds();
+            const visible = stationLabelData.filter(item => bounds.contains(item.position));
+            const selectionActive = selectedRouteKeys.size > 0;
+            const servesSelection = item => [...item.group.services.keys()].some(key => selectedRouteKeys.has(key));
+
+            // Selected-route stations are always retained, even if that means exceeding
+            // maxStationLabels. The limit is then used for as many other labels as fit.
+            const priorityLabels = selectionActive ? visible.filter(servesSelection) : [];
+            const prioritySet = new Set(priorityLabels);
+            const otherLabels = selectionActive ? visible.filter(item => !prioritySet.has(item)) : visible;
+            const remainingSlots = Math.max(0, MAP_ZOOM_APPEARANCE.maxStationLabels - priorityLabels.length);
+            const labelsToShow = [...priorityLabels, ...sampleEvenly(otherLabels, remainingSlots)];
+
+            labelsToShow.forEach(item => {
+                const selected = !selectionActive || servesSelection(item);
+                L.tooltip({
+                    permanent: true,
+                    direction: "center",
+                    className: "station-label",
+                    opacity: selected ? 1 : DIMMED_STATION_LABEL_OPACITY
+                })
+                    .setLatLng(item.position)
+                    .setContent(createTooltip(item.name))
+                    .addTo(stationLabelsLayer);
+            });
         }
 
         function fitSelectedRoutes() {
@@ -666,7 +768,7 @@ async function initialiseMap() {
         // Station geometry and feature click handling.
         const stationsLayer = L.geoJSON(stations, {
             style: getStationGeometryStyle,
-            pointToLayer: (feature, latlng) => L.circleMarker(latlng, { radius: 5, ...getStationGeometryStyle(feature) }),
+            pointToLayer: (feature, latlng) => L.circleMarker(latlng, getStationGeometryStyle(feature)),
             onEachFeature: (feature, layer) => {
                 const group = stationGroupForFeature.get(feature);
                 if (group) layer.on("click", () => showStationInfo(group));
@@ -679,7 +781,6 @@ async function initialiseMap() {
 
         // Labels are created only for station groups in the current viewport.
         const stationLabelsLayer = L.layerGroup().addTo(map);
-        const MIN_LABEL_ZOOM = 0, MAX_LABELS = 500;
         const stationLabelData = [...stationGroups.values()].filter(group => group.bounds?.isValid())
             .map(group => ({ group, name: group.name, position: group.bounds.getCenter() }));
 
@@ -937,12 +1038,17 @@ async function initialiseMap() {
 
         map.addControl(new HideAllControl());
 
-        let labelUpdateTimer;
-        function scheduleStationLabelUpdate() {
-            clearTimeout(labelUpdateTimer);
-            labelUpdateTimer = setTimeout(updateStationLabels, 100);
+        let mapVisualUpdateTimer;
+        function scheduleMapVisualUpdate() {
+            clearTimeout(mapVisualUpdateTimer);
+            mapVisualUpdateTimer = setTimeout(() => {
+                updateStationLabels();
+                setFeatureStyles(tracksBorderLayer, feature => getRouteStyle(feature, true));
+                setFeatureStyles(tracksLayer, feature => getRouteStyle(feature, false));
+                setFeatureStyles(stationsLayer, getStationGeometryStyle);
+            }, 100);
         }
-        map.on("moveend zoomend", scheduleStationLabelUpdate);
+        map.on("moveend zoomend", scheduleMapVisualUpdate);
         updateStationLabels();
 
         window.railwayMapData = {
