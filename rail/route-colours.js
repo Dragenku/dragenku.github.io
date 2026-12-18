@@ -249,6 +249,29 @@ const ROUTE_COLOR_DICTIONARY = {
         "成田空港線": {color: "#EC7B02", borderColor:"#004EA2"} //comp
     },
 
+    "札幌市": {
+        "東西線": {color: "#FF9100", borderColor:"#F93357"},
+        "南北線": {color: "#00947F", borderColor:"#F93357"},
+        "東豊線": {color: "#0077DD", borderColor:"#F93357"} //comp
+    },
+
+    "北海道旅客鉄道": {
+        "北海道新幹線": {color: "#9ACD32", borderColor:"#00BD16"},
+        "函館線": {color: "#F7931D", borderColor:"#00BD16"},
+        "千歳線": {color: "#0072BC", borderColor:"#00BD16"},
+        "室蘭線": {color: "#0072BC", borderColor:"#00BD16"},
+        "札沼線": {color: "#00A54F", borderColor:"#00BD16"},
+        "石勝線": {color: "#8CC63E", borderColor:"#00BD16"},
+        "根室線": {color: "#8CC63E", borderColor:"#00BD16"},
+        "石北線": {color: "#F7931D", borderColor:"#00BD16"},
+        "宗谷線": {color: "#954A35", borderColor:"#00BD16"},
+        "富良野線": {color: "#AA5EA6", borderColor:"#00BD16"},
+        "釧網線": {color: "#EF59A1", borderColor:"#00BD16"},
+        "留萌線": {color: "#808080", borderColor:"#00BD16"},
+        "日高線": {color: "#2CB431", borderColor:"#00BD16"},
+        "海峡線": {color: "#2CB431", borderColor:"#00BD16"} //comp
+    },
+
     "南海電気鉄道": {
         "南海本線": {color: "#0077CE",borderColor:"#DF4E00"},
         "空港線": {color: "#594BAC",borderColor:"#DF4E00"},
@@ -265,7 +288,15 @@ const ROUTE_COLOR_DICTIONARY = {
         "東北線": {color: "#F18E41", borderColor:"#008803"},
         "東北新幹線": {color: "#338833", borderColor:"#008803"},
         "常磐線": {color: "#36AE6E", borderColor:"#008803"},
-        "赤羽線": {color: "#14A676", borderColor:"#008803"}
+        "赤羽線": {color: "#14A676", borderColor:"#008803"},
+        "南武線": {color: "#FFD400", borderColor:"#008803"},
+        "武蔵野線": {color: "#F15A22", borderColor:"#008803"},
+        "横浜線": {color: "#9ACD32", borderColor:"#008803"},
+        "相模線": {color: "#009793", borderColor:"#008803"},
+        "根岸線": {color: "#00B2E5", borderColor:"#008803"},
+        "内房線": {color: "#00B2E5", borderColor:"#008803"},
+        "久留里線": {color: "#00B5AD", borderColor:"#008803"},
+        "外房線": {color: "#E70C24", borderColor:"#008803"}
     },
 
     "西日本旅客鉄道": {
