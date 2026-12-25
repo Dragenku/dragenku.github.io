@@ -272,6 +272,38 @@ const ROUTE_COLOR_DICTIONARY = {
         "海峡線": {color: "#2CB431", borderColor:"#00BD16"} //comp
     },
 
+    "京浜急行電鉄": {
+        "本線": {color: "#00A3E4", borderColor: "#00A3E4"},
+        "大師線": {color: "#00A3E4", borderColor: "#00A3E4"},
+        "逗子線": {color: "#00A3E4", borderColor: "#00A3E4"},
+        "久里浜線": {color: "#00A3E4", borderColor: "#00A3E4"},
+        "空港線": {color: "#00A3E4", borderColor: "#00A3E4"}, //comp
+    },
+
+    "横浜市": {
+        "1号線": {color:"#006BF0", borderColor:"#006BF0"},
+        "3号線": {color:"#006BF0", borderColor:"#006BF0"},
+        "4号線": {color:"#048D58", borderColor:"#006BF0"}, //comp
+    },
+
+    "一般社団法人札幌市交通事業振興公社": {
+        "都心線": {color: "#96CC00", borderColor:"#96CC00"},
+        "1条線": {color: "#96CC00", borderColor:"#96CC00"},
+        "山鼻線": {color: "#96CC00", borderColor:"#96CC00"},
+        "山鼻西線": {color: "#96CC00", borderColor:"#96CC00"} //comp
+    },
+
+    "道南いさりび鉄道": {
+        "道南いさりび鉄道線": {color: "#1884C0", borderColor:"#1884C0"} //comp
+    },
+
+    "函館市": {
+        "大森線": {color: "#457BE6", borderColor:"#DD1C50"},
+        "本線": {color: "#457BE6", borderColor:"#DD1C50"},
+        "宝来・谷地頭線": {color: "#E63A57", borderColor:"#DD1C50"},
+        "湯の川線": {color: "#457BE6", borderColor:"#DD1C50"} //comp
+    },
+
     "南海電気鉄道": {
         "南海本線": {color: "#0077CE",borderColor:"#DF4E00"},
         "空港線": {color: "#594BAC",borderColor:"#DF4E00"},
@@ -286,7 +318,7 @@ const ROUTE_COLOR_DICTIONARY = {
         "中央線": {color: "#F15A22", borderColor:"#008803"},
         "東海道線": {color: "#F68B1E", borderColor:"#008803"},
         "東北線": {color: "#F18E41", borderColor:"#008803"},
-        "東北新幹線": {color: "#338833", borderColor:"#008803"},
+        "東北新幹線": {color: "#008000", borderColor:"#008803"}, //shinkansen
         "常磐線": {color: "#36AE6E", borderColor:"#008803"},
         "赤羽線": {color: "#14A676", borderColor:"#008803"},
         "南武線": {color: "#FFD400", borderColor:"#008803"},
@@ -296,7 +328,32 @@ const ROUTE_COLOR_DICTIONARY = {
         "根岸線": {color: "#00B2E5", borderColor:"#008803"},
         "内房線": {color: "#00B2E5", borderColor:"#008803"},
         "久留里線": {color: "#00B5AD", borderColor:"#008803"},
-        "外房線": {color: "#E70C24", borderColor:"#008803"}
+        "外房線": {color: "#E70C24", borderColor:"#008803"},
+        "鶴見線": {color: "#FFD700", borderColor:"#008803"},
+        "川越線": {color: "#00AC9A", borderColor:"#008803"},
+        "八高線": {color: "#A8A39D", borderColor:"#008803"},
+        "青梅線": {color: "#F15A22", borderColor:"#008803"},
+        "五日市線": {color: "#F15A22", borderColor:"#008803"},
+        "上越新幹線": {color: "#008000", borderColor:"#008803"}, 
+        "上越線": {color: "#00B3E6", borderColor:"#008803"},
+        "横須賀線": {color: "#007AC1", borderColor:"#008803"},
+        "水戸線": {color: "#3333FF", borderColor:"#008803"},
+        "水郡線": {color: "#008000", borderColor:"#008803"},
+        "只見線": {color: "#008DD1", borderColor:"#008803"},
+        "磐越西線": {color: "#CB7B35", borderColor:"#008803"},
+        "越後線": {color: "#40934D", borderColor:"#008803"},
+        "信越線": {color: "#00B3E6", borderColor:"#008803"},
+        "米坂線": {color: "#9E7EB9", borderColor:"#008803"},
+        "奥羽線": {color: "#EE7B28", borderColor:"#008803"},
+        "仙山線": {color: "#77DD00", borderColor:"#008803"},
+        "仙石線": {color: "#00AAEE", borderColor:"#008803"},
+        "陸羽東線": {color: "#75787A", borderColor:"#008803"},
+        "北上線": {color: "#9B007B", borderColor:"#008803"},
+        "田沢湖線": {color: "#9D72B0", borderColor:"#008803"},
+        "花輪線": {color: "#B31C31", borderColor:"#008803"},
+        "大湊線": {color: "#DDAF00", borderColor:"#008803"},
+        "五能線": {color: "#0081B8", borderColor:"#008803"},
+        "津軽線": {color: "#15A2C4", borderColor:"#008803"}
     },
 
     "西日本旅客鉄道": {
